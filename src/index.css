@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-cream: #FDFBF7;
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-gold-dark: #C5A028;
+  --color-luxury-green: #1E3A27;
+  --color-luxury-green-hover: #14281B;
+  --color-luxury-burgundy: #4A1521;
+  --color-luxury-charcoal: #2C2C2C;
+  --color-luxury-muted: #555555;
+  --color-luxury-terracotta: #C05C46;
+  
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-luxury-cream);
+    color: var(--color-luxury-charcoal);
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-luxury-cream);
+    margin: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Luxury page fade-up transitions */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Elegant gold line hover micro-interaction */
+.hover-gold-line {
+  position: relative;
+}
+
+.hover-gold-line::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--color-luxury-gold);
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-gold-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
